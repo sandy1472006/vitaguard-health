@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Browser | HTML, CSS, JavaScript, SVG | Scenario controls, chart and explanation |
 | Replay | JavaScript with optional CommonJS export | Pure array transformation with local state |
-| Figure | Node.js and [chart.js](../chart.js) | Generate the README banner from the drift fixture |
+| Figure | Node.js and [chart.js](../chart.js) | Generate the standalone reference plot from the drift fixture |
 | Checks | Node test runner, strict assertions, GitHub Actions | Run [tests](../replay.test.js) on pushes and pull requests |
 
 ## Target architecture
