@@ -21,4 +21,4 @@ Personal baselines, moving averages and cumulative sums are established ideas. T
 
 ## Image provenance
 
-Team VitaGuard supplied the two original hardware photographs, the architecture illustration, the historical plots and generated dashboard studies in its 14 December 2026 design dossier. The current interface captures were made from [index.html](../index.html). The README banner is a generated concept render based on the physical cuff. [chart.js](../chart.js) separately regenerates the synthetic drift plot.
+Team VitaGuard supplied the two original hardware photographs, the architecture illustration, the historical plots and generated dashboard studies in its 14 December 2026 design dossier. The current interface captures were made from [index.html](../index.html). The demo recording shows all three scenarios in the running browser interface. [chart.js](../chart.js) separately regenerates the synthetic drift plot.
