@@ -1,43 +1,110 @@
-![VitaGuard Health — synthetic readings rise while the adaptive baseline freezes at sample seven](drift.svg)
+![VitaGuard Health • TechFiesta 2027 HC-03 • The baseline stops adapting at sample seven as the synthetic signal rises](drift.svg)
 
-# Can a monitor learn the wrong “normal”?
+<div align="center">
 
-A patient returns home after discharge. Their readings start to drift a little each day. If the monitor keeps adjusting its reference, the change can become harder to see. **VitaGuard Health tests a simple idea. Pause learning when a signal drifts, and show the reviewer why.**
+**PICT Pune · TechFiesta ’27 · Healthcare HC-03**
 
-**[Run the replay](#run-the-replay)** · **[Inspect the algorithm](engine.js)** · **[Explore the design](design.md)** · **[Read the tests](replay.test.js)**
+[Run the demo](#run-the-demo)　·　[Algorithm](docs/algorithm.md)　·　[Wearable](docs/hardware.md)　·　[Care portals](docs/portals.md)　·　[Validation](docs/validation.md)
 
-## Run the replay
+</div>
 
-Select **Code → Download ZIP**, extract the archive, then open `index.html` locally in a browser. The demo runs offline without an account, device or installation.
+# VitaGuard Health
 
-### A 60-second walkthrough for judges
+**When should a patient monitor stop learning?** Imagine a resting pulse that rises a little each day after discharge. A moving average can follow that rise until the latest reading looks ordinary. A fixed reference preserves the change but cannot adjust to a new routine. VitaGuard Health keeps both references and asks whether a reading should influence the next comparison.
 
-| Choose | Try this | Watch for |
-| --- | --- | --- |
-| Stable signal | Move the slider from 1 to 6 | The amber baseline follows small changes. |
-| Gradual drift | Compare samples 6, 7 and 9 | Learning freezes at 7. The third consecutive deviation triggers review at 9. |
-| Contact loss | Advance from 8 to 9 | The gap stays visible. Learning resumes when a usable sample returns. |
+This repository demonstrates that decision in a browser. The wider design connects an upper-arm wearable, patient check-ins and a clinician review queue for adults recovering at home.
 
-The green trace shows invented, unitless values. The dotted line is the initial reference. The amber line shows what the algorithm has learned.
+> **Scope** · The working demo uses twelve synthetic, unitless samples per scenario. It performs no diagnosis, contacts no clinician and accepts no patient records. The wearable photographs document prior engineering work. The care portals are design studies.
 
-> **Prototype scope** · A single-signal simulation for TechFiesta ’27 HC-03. No real patients, clinical thresholds, diagnoses, external alerts or medical performance claims.
+## Run the demo
 
-## What the team is building
+**No installation required.** Select **Code → Download ZIP**, extract the entire archive and open [index.html](index.html) in a browser with JavaScript enabled. Keep [engine.js](engine.js) alongside it. The file link on GitHub displays source code.
 
-The proposed system connects a wearable to patient and clinician views. A reviewer should be able to trace an alert back to the readings, their quality and the moment the baseline stopped updating.
-
-| Available here | Planned integration |
-| --- | --- |
-| Synthetic replay and missing-sample handling | Wearable ingestion and contact-quality checks |
-| Fixed and adaptive references | Separate awake and sleep profiles, multiple vital signs |
-| Local review state with an explanation | Clinician queue, patient follow-up and offline sync |
-
-## Verify the prototype
-
-With Node.js 22, run the following from the repository root. No packages are required.
+With Git, clone the project and open the same file locally. Developers can run the optional checks with Node.js 22, the version used by [CI](.github/workflows/test.yml).
 
 ```sh
+git clone https://github.com/sandy1472006/vitaguard-health.git
+cd vitaguard-health
 node --test
 ```
 
-After changing the drift example, regenerate the chart with `node chart.js > drift.svg` from a POSIX shell. Keep all examples synthetic and include a regression test for each change to the replay rules.
+No package installation, credentials, server, database or device pairing is required.
+
+### A 90-second walkthrough for judges
+
+| Choose | Move the slider | What to point out |
+| --- | --- | --- |
+| **Stable signal** | 1 → 6 | The amber line learns from small changes. The fixed reference stays at zero. |
+| **Gradual drift** | 6 → 7 → 9 | The baseline holds at 0.66 before the status changes from *Watching* to *Review trend*. |
+| **Contact loss** | 8 → 9 | The green trace has a gap. Missing input prompts *Check contact*. The next accepted sample resumes learning. |
+
+![Working offline replay showing six consecutive deviations and a frozen baseline of 0.66](docs/assets/replay-drift.png)
+
+*Working interface captured from this repository. The banner above is a separate plot generated by [chart.js](chart.js) from the same replay.*
+
+## The decision behind the graph
+
+Let $x_t$ be the next value, $b$ the fixed reference and $m_{t-1}$ the previous moving average. The replay accepts a present value only when **both** comparisons pass.
+
+$$
+|x_t-m_{t-1}| < 2 \quad \text{and} \quad |x_t-b| < 3
+$$
+
+An accepted value moves the average 20% toward the input. Otherwise the average stays put. Three consecutive present values outside either limit trigger local review. A missing value breaks the streak. The constants belong solely to this demonstration.
+
+**Why the second comparison matters.** In the [fourth regression test](replay.test.js), twenty ones followed by twenty twos pull the moving average close to two. The next three is close enough to that average, yet exactly three units from the fixed reference. Only the fixed comparison prevents the update.
+
+[Worked calculations and proposed CUSUM extension](docs/algorithm.md) · [Existing replay flowchart](design.md)
+
+## From one signal to home monitoring
+
+**Proposed system architecture** · The current browser replay covers the comparison and display steps. The diagram shows the larger integration plan.
+
+![Planned pipeline from sensing and quality checks through protected learning, independent review and feedback](docs/assets/architecture.png)
+
+| Engineering question | In this repository | Proposed extension |
+| --- | --- | --- |
+| Is the sample usable? | Explicit missing values | Clock quality, motion, units, freshness and sensor contact |
+| Which reference applies? | One fixed and one adaptive value | Separate pairs for awake rest and sleep rest |
+| Should learning pause? | Absolute differences and a streak | Robust scaling, cumulative evidence, bounded updates and reviewed reopening |
+| Who responds? | On-screen explanation | Patient recheck, clinician acknowledgment and independent SOS handling |
+| What happened between visits? | Slider replay in memory | Symptoms, medication acknowledgments, exposure and recovery history |
+
+[System boundaries and stack](docs/architecture.md) · [Proposed event contract](docs/api.md)
+
+## Hardware lineage
+
+| Original VitaGuard · upper-arm enclosure | Original VitaGuard · internal assembly |
+| --- | --- |
+| ![Strapped upper-arm prototype with indicator and red button](docs/assets/prototype-exterior.jpg) | ![Removable back plate and wiring inside the original prototype](docs/assets/prototype-internals.jpg) |
+
+These photographs show the team’s [industrial VitaGuard prototype](https://github.com/sandy1472006/VitaGuard). Healthcare integration requires independent checks of sensor placement, measurement quality, power and communication. Blood pressure and respiratory rate would need separate sources.
+
+[Hardware inventory and bench plan](docs/hardware.md)
+
+## Care experience
+
+**Concept gallery · Generated mockups with illustrative names and values.** The earlier menus differ from the latest [five-tab patient design](docs/portals.md). Open either image for detail.
+
+| Patient · Which reading needs another check? | Clinician · Which patient needs review? |
+| --- | --- |
+| [![Proposed patient overview with a pending recheck](docs/assets/patient-overview.png)](docs/assets/patient-overview.png) | [![Proposed clinician queue showing example patient rows](docs/assets/doctor-command-center.png)](docs/assets/doctor-command-center.png) |
+
+A proposed recheck would carry the original reading, measurement quality, repeat result and reviewer response. A separate offline reminder would record acknowledgment without assuming a dose was taken. The recovery timeline would show these events alongside symptoms, activity and gaps in observation.
+
+## Research and validation
+
+Ward research on vital-sign trends motivates comparing trajectories. Statistical process control motivates testing accumulated deviations. Neither establishes how this system would perform at home. [Annotated research and data sources](docs/references.md) explain those boundaries.
+
+**Four automated checks** cover stable adaptation, freeze before review, missing contact and the contribution of the fixed reference. The team’s earlier synthetic stress exercise also exposed a weakness worth investigating — learning paused even in the stable control. [Validation plan and failure cases](docs/validation.md) separate those observations from reproducible software tests.
+
+## Engineering roadmap
+
+1. **Make each decision reproducible.** Add timestamped fixtures, quality flags, separate rest profiles and versioned reference changes. Measure false freezes on stable controls.
+2. **Close the review workflow.** Test clinician assignment, independent safety handling, rechecks and an auditable outcome for every review.
+3. **Test offline care.** Verify device timing, reminder delivery, interrupted connections and duplicate suppression on the bench.
+4. **Evaluate before expanding.** Compare methods on held-out streams. Gate additional sensors, models and 3D presentation on measurement and usability evidence.
+
+[Implementation inventory and release limits](docs/limitations.md) · [Test runs](https://github.com/sandy1472006/vitaguard-health/actions) · [Challenge brief](https://techfiesta.pict.edu/problem-statements)
+
+**Team VitaGuard** · Educational engineering prototype for HC-03. Use synthetic data only. No clinical deployment, regulatory clearance or license grant is implied.
