@@ -1,20 +1,85 @@
-![VitaGuard Health • TechFiesta 2027 HC-03 • The baseline stops adapting at sample seven as the synthetic signal rises](drift.svg)
+![VitaGuard Health • Remote Patient Monitoring and Early Warning • Upper-arm wearable concept render](docs/assets/vitaguard-health.png)
 
-<div align="center">
+# VitaGuard Health · Multisensor Wearable for Remote Patient Monitoring, Personalized Early Warning & Clinician Review
 
-**PICT Pune · TechFiesta ’27 · Healthcare HC-03**
+**Team VitaGuard　/　PICT Pune　/　TechFiesta ’27　/　HC-03**
 
-[Run the demo](#run-the-demo)　·　[Algorithm](docs/algorithm.md)　·　[Wearable](docs/hardware.md)　·　[Care portals](docs/portals.md)　·　[Validation](docs/validation.md)
+[Run the demo](#run-the-demo) · [Architecture](#system-architecture) · [Pipeline](#end-to-end-pipeline) · [Hardware](docs/hardware.md) · [Algorithm](docs/algorithm.md) · [Validation](docs/validation.md)
 
-</div>
+**How can a home monitor learn a patient’s usual range without learning a slow decline as normal?** After discharge, a person’s resting pulse might rise a little each day. A moving average can follow that rise. VitaGuard Health compares a new reading against both a fixed reference and a moving one before deciding whether to learn from it.
 
-# VitaGuard Health
+The HC-03 design pairs a custom upper-arm wearable with a patient recheck workflow and a clinician review queue. The working browser demo isolates one decision in that system — **when to stop updating the baseline**.
 
-**When should a patient monitor stop learning?** Imagine a resting pulse that rises a little each day after discharge. A moving average can follow that rise until the latest reading looks ordinary. A fixed reference preserves the change but cannot adjust to a new routine. VitaGuard Health keeps both references and asks whether a reading should influence the next comparison.
+> **Demo scope** · The replay runs on synthetic, unitless readings. The banner is a concept render. The photographs below show physical hardware. Device integration and clinical dashboards are proposed, and no live care or emergency service is connected.
 
-This repository demonstrates that decision in a browser. The wider design connects an upper-arm wearable, patient check-ins and a clinician review queue for adults recovering at home.
+## Why design a custom wearable?
 
-> **Scope** · The working demo uses twelve synthetic, unitless samples per scenario. It performs no diagnosis, contacts no clinician and accepts no patient records. The wearable photographs document prior engineering work. The care portals are design studies.
+For HC-03 we wanted to control the entire path from sensing to feedback. Our team could not identify an off-the-shelf device that met all of our integration needs together — access to sample quality and motion, programmable haptic prompts, a dedicated SOS control and a local queue we could test during outages. Designing around our own electronics lets us test each boundary separately.
+
+| Upper-arm enclosure · physical prototype | Internal assembly · physical prototype |
+| --- | --- |
+| ![Straps, indicator and red pushbutton on the upper-arm housing](docs/assets/prototype-exterior.jpg) | ![Removable back plate and internal sensor wiring](docs/assets/prototype-internals.jpg) |
+
+The proposed device uses an ESP32 for acquisition, a MAX30102 optical channel and an ADXL345 for motion context. Temperature sensing, placement, thermal behavior and radio delivery need bench verification. Blood pressure and respiratory rate require separately sourced data.
+
+[Explore the component inventory and bench checks](docs/hardware.md)
+
+## Comparison with existing products
+
+| System | Sensing approach | Monitoring workflow | Design lesson for HC-03 |
+| --- | --- | --- | --- |
+| [Dozee · published ward study](https://www.frontiersin.org/journals/medical-technology/articles/10.3389/fmedt.2024.1436034/full) | An under-mattress sheet captures mechanical signals without a body-worn sensor. | A bedside pod relays observations for cloud processing and ward monitoring. | Bed-based capture avoids wearing a sensor. Our design targets feedback while the person moves around the home. |
+| [VitalConnect VitalPatch](https://vitalconnect.com/remote-patient-monitoring/) | An [adhesive wireless patch](https://vitalconnect.com/patients/faqs/) captures physiological and activity data. | Remote monitoring includes heart rate, respiration and configurable notifications. | A wearable can support monitoring away from a bed. We also want to test patient input and local prompts on the same unit. |
+| **VitaGuard Health · HC-03 prototype** | A strapped enclosure with physical controls. The demo currently reads simulated samples. | The replay explains when learning pauses. Haptic rechecks, offline acknowledgment and assigned review remain design targets. | A custom build gives us control over event timing and feedback, with extra work to validate comfort, accuracy and battery life. |
+
+This comparison describes design choices. It does not establish feature exclusivity, relative accuracy or clinical superiority.
+
+## Hardware + Software Synergy · Why integrate both?
+
+Consider a pulse reading that jumps as someone climbs stairs. The sensor value alone cannot explain whether the change happened at rest, during motion or after poor contact. The proposed integration keeps that context with the reading.
+
+| Situation | Wearable responsibility | Software responsibility | What to verify |
+| --- | --- | --- | --- |
+| Motion during measurement | Attach motion and contact flags to the optical sample. | Hold resting updates and explain why the reading needs a repeat. | A motion artifact cannot silently change the resting reference. |
+| A persistent change at rest | Capture a repeat after a distinct vibration prompt. | Show the first reading, repeat and reference history together. | Both observations remain available to the reviewer. |
+| A reminder during an outage | Run a locally confirmed schedule and queue the button response. | Reconcile the event once after reconnect. | Acknowledgment is recorded once, without assuming ingestion. |
+| SOS during a data gap | Provide local feedback and prioritize the event. | Track gateway receipt, service receipt and human acknowledgment separately. | Local activation is never displayed as confirmed delivery. |
+
+## System architecture
+
+**Proposed integration** · The independent SOS path bypasses baseline learning. The reminder path continues locally when a confirmed schedule and a reliable clock are available.
+
+```mermaid
+flowchart TD
+    W[Upper-arm wearable] --> Q[Timestamped local queue]
+    Q --> G[Gateway and event store]
+    S[Synthetic stream] --> G
+    G --> V{Quality and context eligible?}
+    V -->|Yes| B[Compare fixed and adaptive references]
+    V -->|No| H[Hold learning and flag uncertainty]
+    B --> R[Review evidence]
+    H --> R
+    W -->|SOS| U[Priority delivery and receipt tracking]
+    U --> C[Clinician queue]
+    R --> C
+    C -->|Request repeat| P[Patient portal]
+    P -->|Symptoms or repeat reading| G
+    C -->|Confirmed schedule| L[Local reminder and haptics]
+    L -->|Acknowledgment| Q
+```
+
+[Detailed system diagram](docs/assets/architecture.png) · [Stack and service boundaries](docs/architecture.md) · [Event contract](docs/api.md)
+
+## End-to-end pipeline
+
+| Stage | Target system | What you can run today |
+| --- | --- | --- |
+| **01 · Sense** | Collect optical, temperature and motion signals with capture time and source. | Choose one of three twelve-sample sequences. |
+| **02 · Check** | Validate units, freshness, quality and patient assignment. | Simulate contact loss with a missing sample. |
+| **03 · Compare** | Select awake or sleep references and evaluate changes before learning. | Compare against one fixed and one adaptive value. |
+| **04 · Protect** | Accumulate directional evidence and preserve a reviewed checkpoint. | Freeze updates when either comparison fails. |
+| **05 · Explain** | Present the reason, affected readings and uncertainty to the assigned reviewer. | See the deviation streak and local status. |
+| **06 · Follow up** | Link a repeat reading to the request, record the outcome and audit any baseline change. | Replay recovery after contact returns. No event is sent or saved. |
 
 ## Run the demo
 
@@ -40,7 +105,7 @@ No package installation, credentials, server, database or device pairing is requ
 
 ![Working offline replay showing six consecutive deviations and a frozen baseline of 0.66](docs/assets/replay-drift.png)
 
-*Working interface captured from this repository. The banner above is a separate plot generated by [chart.js](chart.js) from the same replay.*
+*Working interface captured from this repository. The green signal rises while the amber reference holds at 0.66.*
 
 ## The decision behind the graph
 
@@ -55,32 +120,6 @@ An accepted value moves the average 20% toward the input. Otherwise the average 
 **Why the second comparison matters.** In the [fourth regression test](replay.test.js), twenty ones followed by twenty twos pull the moving average close to two. The next three is close enough to that average, yet exactly three units from the fixed reference. Only the fixed comparison prevents the update.
 
 [Worked calculations and proposed CUSUM extension](docs/algorithm.md) · [Existing replay flowchart](design.md)
-
-## From one signal to home monitoring
-
-**Proposed system architecture** · The current browser replay covers the comparison and display steps. The diagram shows the larger integration plan.
-
-![Planned pipeline from sensing and quality checks through protected learning, independent review and feedback](docs/assets/architecture.png)
-
-| Engineering question | In this repository | Proposed extension |
-| --- | --- | --- |
-| Is the sample usable? | Explicit missing values | Clock quality, motion, units, freshness and sensor contact |
-| Which reference applies? | One fixed and one adaptive value | Separate pairs for awake rest and sleep rest |
-| Should learning pause? | Absolute differences and a streak | Robust scaling, cumulative evidence, bounded updates and reviewed reopening |
-| Who responds? | On-screen explanation | Patient recheck, clinician acknowledgment and independent SOS handling |
-| What happened between visits? | Slider replay in memory | Symptoms, medication acknowledgments, exposure and recovery history |
-
-[System boundaries and stack](docs/architecture.md) · [Proposed event contract](docs/api.md)
-
-## Hardware lineage
-
-| Original VitaGuard · upper-arm enclosure | Original VitaGuard · internal assembly |
-| --- | --- |
-| ![Strapped upper-arm prototype with indicator and red button](docs/assets/prototype-exterior.jpg) | ![Removable back plate and wiring inside the original prototype](docs/assets/prototype-internals.jpg) |
-
-These photographs show the team’s [industrial VitaGuard prototype](https://github.com/sandy1472006/VitaGuard). Healthcare integration requires independent checks of sensor placement, measurement quality, power and communication. Blood pressure and respiratory rate would need separate sources.
-
-[Hardware inventory and bench plan](docs/hardware.md)
 
 ## Care experience
 
