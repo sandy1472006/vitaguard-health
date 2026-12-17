@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="404" viewBox="0 0 440 404" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>VitaGuard Health • Team VitaGuard • TechFiesta ’27 • PICT Pune • HC-03</title>
+<g transform="translate(0 0)">
+<rect x="1" y="1" width="438" height="90" rx="14" fill="#f7f9fc" stroke="#dbe4ef"/>
+<rect x="17" y="16" width="60" height="60" rx="15" fill="#e0f1ff"/>
+<g transform="translate(26 25)" fill="none" stroke="#036abf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 36C16 31 3 23 3 13.5A9.5 9.5 0 0 1 21 9a9.5 9.5 0 0 1 18 4.5C39 23 26 31 21 36Z"/><path d="M9 19h7l3-6 4 12 3-6h7"/></g>
+<text x="94" y="35" font-size="16" font-weight="500" fill="#4b607a">Project</text>
+<text x="94" y="65" font-size="23" font-weight="700" fill="#102648">VitaGuard Health</text>
+</g>
+<g transform="translate(0 104)">
+<rect x="1" y="1" width="438" height="90" rx="14" fill="#f7f9fc" stroke="#dbe4ef"/>
+<rect x="17" y="16" width="60" height="60" rx="15" fill="#efe7ff"/>
+<g transform="translate(26 25)" fill="none" stroke="#7442c5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h20v9a10 10 0 0 1-20 0zM11 7H4v4a9 9 0 0 0 9 9M31 7h7v4a9 9 0 0 1-9 9M21 23v9m-8 5h16M16 32h10l2 5H14z"/></g>
+<text x="94" y="35" font-size="16" font-weight="500" fill="#4b607a">Hackathon</text>
+<text x="94" y="65" font-size="22" font-weight="700" fill="#102648">TechFiesta ’27 · PICT Pune</text>
+</g>
+<g transform="translate(0 208)">
+<rect x="1" y="1" width="438" height="90" rx="14" fill="#f7f9fc" stroke="#dbe4ef"/>
+<rect x="17" y="16" width="60" height="60" rx="15" fill="#d9f7ee"/>
+<g transform="translate(26 25)" fill="none" stroke="#008469" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="13" r="6"/><path d="M10 35v-3a11 9 0 0 1 22 0v3M9 8a5.5 5.5 0 0 0 0 11m24-11a5.5 5.5 0 0 1 0 11M9 23q-7 1-7 9m31-9q7 1 7 9"/></g>
+<text x="94" y="35" font-size="16" font-weight="500" fill="#4b607a">Team</text>
+<text x="94" y="65" font-size="23" font-weight="700" fill="#102648">Team VitaGuard</text>
+</g>
+<g transform="translate(0 312)">
+<rect x="1" y="1" width="438" height="90" rx="14" fill="#f7f9fc" stroke="#dbe4ef"/>
+<rect x="17" y="16" width="60" height="60" rx="15" fill="#fff0d9"/>
+<g transform="translate(26 25)" fill="none" stroke="#b45c05" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="26" height="26" rx="5"/><rect x="15" y="15" width="12" height="12" rx="2"/><path d="M14 3v5m7-5v5m7-5v5M14 34v5m7-5v5m7-5v5M3 14h5m-5 7h5m-5 7h5m26-14h5m-5 7h5m-5 7h5"/></g>
+<text x="94" y="35" font-size="16" font-weight="500" fill="#4b607a">Healthcare  /  HC-03</text>
+<text x="94" y="65" font-size="22" font-weight="700" fill="#102648">Remote patient monitoring</text>
+</g>
+
+</svg>

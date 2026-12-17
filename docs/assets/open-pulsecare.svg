@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="96" viewBox="0 0 480 96" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Open PulseCare</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="0.4"><stop stop-color="#f4fffc"/><stop offset="1" stop-color="#d9f7ef"/></linearGradient>
+<linearGradient id="tile" x2=".8" y2="1"><stop stop-color="#009b7b"/><stop offset="1" stop-color="#006852"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="478" height="94" rx="15" fill="url(#bg)" stroke="#95dacc" stroke-width="1.5"/>
+<path d="M338 2h40l65 93h-40Z" fill="#fff" opacity=".38"/>
+<rect x="17" y="15" width="66" height="66" rx="16" fill="url(#tile)"/>
+<g transform="translate(29 27)" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="17"/><ellipse cx="21" cy="21" rx="7.5" ry="17"/><path d="M5 15h32M5 27h32"/></g>
+<text x="103" y="42" font-size="22" font-weight="700" fill="#006852">Open PulseCare</text>
+<text x="103" y="67" font-size="16" font-weight="400" fill="#334e68">pulsecare-2.ai.studio</text>
+<circle cx="437" cy="48" r="21" fill="#006852"/>
+<path d="M429 48h16m-7-7 7 7-7 7" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
