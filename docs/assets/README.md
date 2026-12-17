@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | replay-* | Screens and demo recording captured in Qt WebEngine from the working local HTML | Stable signal, gradual drift and contact loss with synthetic inputs |
 | prototype-* | Team prototype photographs | Upper-arm enclosure and bench electronics |
+| pulsecare-clinician.webp | Team-provided PulseCare doctor dashboard | Simulated patient, observed heart rate, NEWS2 and baseline protection states |
 | patient-*, doctor-*, medication-calendar, simulation-lab | Generated interface studies | Proposed workflows with illustrative identities and placeholder values |
 | vitaguard-health | Generated product render based on the cuff photographs | Archived product artwork |
 | architecture | Team design illustration | Proposed system boundaries |
