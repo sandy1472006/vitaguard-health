@@ -195,11 +195,17 @@ This comparison describes design choices. It does not establish feature exclusiv
 
 [Open PulseCare](https://pulsecare-2.ai.studio/) · [Explore the proposed review workflow](docs/portals.md)
 
-**Concept gallery · Generated mockups with illustrative names and values.** The earlier menus differ from the [five-tab patient design](docs/portals.md). Open either image for detail.
+### Doctor dashboard · PulseCare
 
-| Patient · Which reading needs another check? | Clinician · Which patient needs review? |
-| --- | --- |
-| [![Proposed patient overview with a pending recheck](docs/assets/patient-overview.png)](docs/assets/patient-overview.png) | [![Proposed clinician queue showing example patient rows](docs/assets/doctor-command-center.png)](docs/assets/doctor-command-center.png) |
+The **My Patients** view compares observed heart rate with trusted and adaptive baselines. The table below the charts shows which awake and sleep baselines have stopped updating and why.
+
+[![PulseCare doctor dashboard showing heart rate trends, NEWS2 and frozen baselines for a simulated patient](docs/assets/pulsecare-clinician.webp)](docs/assets/pulsecare-clinician.webp)
+
+*Simulated patient data · [View the full-size dashboard](docs/assets/pulsecare-clinician.webp)*
+
+### Patient dashboard · Design concept
+
+[![Proposed patient overview with a pending recheck](docs/assets/patient-overview.png)](docs/assets/patient-overview.png)
 
 A proposed recheck would carry the original reading, measurement quality, repeat result and reviewer response. A separate offline reminder would record acknowledgment without assuming a dose was taken. The recovery timeline would show these events alongside symptoms, activity and gaps in observation.
 
