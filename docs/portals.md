@@ -2,7 +2,7 @@
 
 # A recheck through three roles
 
-**Design gallery.** Every image on this page is a generated concept. Example identities, dates, measurements, alert counts and medication text are illustrative. Earlier navigation and sample numbers may conflict. The written design below takes precedence. [See the running replay instead](validation.md).
+**Design gallery.** The doctor dashboard shows a PulseCare simulation. The other images illustrate proposed designs. Example identities, dates, measurements, alert counts and medication text are illustrative. Earlier navigation and sample numbers may conflict. The written design below takes precedence. [See the running replay instead](validation.md).
 
 ## Patient · five destinations
 
@@ -22,13 +22,21 @@
 
 ## Clinician · queue, evidence and care
 
-![Generated command center concept with fictional patient priorities](assets/doctor-command-center.png)
+### Doctor dashboard · PulseCare
+
+[![My Patients view with heart rate trends, NEWS2 and separate awake and sleep baselines](assets/pulsecare-clinician.webp)](assets/pulsecare-clinician.webp)
+
+*Simulation · The orange line shows observed heart rate. The green and blue dashed lines show the trusted and adaptive references. The table identifies which baselines have frozen.*
+
+### Proposed review workflow
+
+[View the original queue concept](assets/doctor-command-center.png)
 
 1. **Command Center** orders assigned cases by review priority and distinguishes device faults from physiological evidence. Home monitoring does not need ward room labels.
 2. **Patient Evidence** explains why learning paused. Display previous references, capture time, contact quality, context, exposure, recent symptoms and repeat measurements. Record review separately from resolution.
 3. **Medication & Care** records an existing prescription and tracks schedule delivery, individual reminders and acknowledgments.
 
-![Patient evidence mockup with example trends and a review panel](assets/doctor-patient-view.png)
+[View the original patient evidence concept](assets/doctor-patient-view.png)
 
 *Evidence concept · An original reading and its repeat remain linked even if the repeat is within the personal reference. A negative symptom report alone should never close an urgent review.*
 
