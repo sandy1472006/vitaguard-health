@@ -1,0 +1,6 @@
+{
+  "name": "PulseCare",
+  "description": "Smart wearable patient health monitoring platform connecting patients, doctors, and administrators with real-time vital telemetry and automated alert detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

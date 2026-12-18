@@ -1,51 +1,29 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VitaGuard Health · Signal replay</title>
-<style>
-*{box-sizing:border-box}body{background:#071c29;color:#f1fafb;font:16px/1.5 system-ui;margin:0}main{max-width:1100px;margin:auto;padding:4vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{border-bottom:1px solid #284456;padding-bottom:20px}b{font-size:21px}small,label,header span{color:#9cb9c6}strong,em{color:#66ebc4;font-style:normal}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:30px 0 18px}button{border:1px solid #426173;background:transparent;border-radius:30px;color:inherit;padding:9px 17px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#68efc9;color:#062c30;border-color:transparent}nav{justify-content:start}section{margin:22px 0;background:#102c3c;padding:3%;border-radius:18px}svg{width:100%;display:block;margin:12px 0}input{width:100%;accent-color:#65edcb}p{color:#c1d6de;margin:8px 0}#status{font-size:24px}#base{color:#ffce84}footer{color:#a5bcc8;font-size:14px}button:hover{border-color:white}
-</style>
-<main><header><b><em>♥</em> VitaGuard Health</b><span>TECHFIESTA ’27　 /　 HC-03</span></header>
-<h1>When should a baseline stop learning?</h1>
-<nav aria-label="Replay scenario"><button data-case="steady">Stable signal</button><button data-case="drift">Gradual drift</button><button data-case="noise">Contact loss</button></nav>
-<section><div class="row"><strong id="status"></strong><span id="base"></span></div>
-<p id="reason" aria-live="polite"></p>
-<svg viewBox="0 0 900 250" role="img" aria-label="Synthetic signal and adaptive baseline over twelve samples"></svg>
-<div class="row"><small><em>● Signal</em>　 <span style="color:#ffce84">● Adaptive baseline</span>　 ┄ Fixed reference</small><label for="step" id="counter"></label></div>
-<input id="step" type="range" min="1" max="12" value="12">
-</section><footer>Interactive simulation · Drag the slider to replay each sample. Values are synthetic and unitless. No clinical decisions or notifications.</footer></main>
-<script src="engine.js"></script>
-<script>
-const get = id => document.getElementById(id);
-let frames;
-function draw(){
- const n=Number(get('step').value), current=frames[n-1];
- get('counter').textContent='Sample '+n+' / 12';
- get('status').textContent=current.status;
- get('base').textContent='Baseline '+current.baseline.toFixed(2)+(current.held?' · frozen':' · adapting');
- get('reason').textContent=current.value===null?'Missing signal. Pause learning and check sensor contact.':
- current.held?current.streak+' consecutive deviations. '+(current.streak>=3?'Flag this sequence for review.':'Wait for more samples.'):'The signal is close to both references. Update the baseline.';
- const x=i=>42+i*75,y=v=>196-21*v;
- let chart='';
- for(const v of [-2,0,2,4,6,8])chart+='<text x="2" y="'+(y(v)+6)+'" fill="#94aebb" font-size="18">'+v+'</text><path d="M32 '+y(v)+'h855" stroke="'+(v?'#254554':'#a2b4bd')+'" stroke-dasharray="5 5"/>';
- for(const key of ['baseline','value']){
- const color=key==='value'?'#66ebc4':'#ffce84';
- frames.slice(0,n).forEach((f,i)=>{
- const v=f[key],prev=frames[i-1]?.[key];
- if(v===null)return;
- if(prev!=null)chart+='<path d="M'+x(i-1)+' '+y(prev)+'L'+x(i)+' '+y(v)+'" stroke="'+color+'" stroke-width="4"/>';
- chart+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="6" fill="'+color+'"/>';
- });
- }
- document.querySelector('svg').innerHTML=chart;
-}
-const buttons=document.querySelectorAll('button');
-buttons.forEach(b=>b.onclick=()=>{
- buttons.forEach(a=>a.setAttribute('aria-pressed',a===b));
- frames=replay(scenarios[b.dataset.case]);
- get('step').value=b.dataset.case==='noise'?8:12;
- draw();
-});
-get('step').oninput=draw;
-buttons[1].click();
-</script></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseCare — Smart Patient Health Monitoring Platform</title>
+    <meta
+      name="description"
+      content="Monitor your health in real time, stay informed about important changes, and help healthcare professionals deliver more connected care."
+    />
+    <meta property="og:title" content="PulseCare — Smart Patient Health Monitoring Platform" />
+    <meta
+      property="og:description"
+      content="Monitor your health in real time, stay informed about important changes, and help healthcare professionals deliver more connected care."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF9F6] text-[#343A40] antialiased selection:bg-[#DCEDE2] selection:text-[#343A40]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
